@@ -24,8 +24,7 @@ public partial class GeneradoContext : DbContext
 
     public virtual DbSet<Plato> Platos { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=RestauranteITQ;Trusted_Connection=True;TrustServerCertificate=True");
+    
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
