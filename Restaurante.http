@@ -1,0 +1,15 @@
+﻿@host = http://localhost:7135
+
+### Obtener platos (200 OK)
+GET {{host}}/platos
+
+### Obtener un plato que no existe (404 Not Found)
+GET {{host}}/platos/9999
+
+### Crear categoría inválida (400 Bad Request)
+POST {{host}}/categorias
+Content-Type: application/json
+
+{
+  "nombre": ""
+}
