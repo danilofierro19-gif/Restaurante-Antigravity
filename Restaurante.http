@@ -1,4 +1,4 @@
-﻿@host = http://localhost:7135
+﻿@host = http://localhost:5153
 
 ### Obtener platos (200 OK)
 GET {{host}}/platos

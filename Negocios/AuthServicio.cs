@@ -21,6 +21,6 @@ public class AuthServicio(
         // 3. Todo bien: fabricar el token
         var (token, expira) = tokens.Crear(u);
         return new LoginRespuesta(token, expira,
-            new UsuarioDtos(u.Id, u.Nombre, u.Correo, u.Rol));
+            new UsuarioDto(u.Id, u.Nombre, u.Correo, u.Rol));
     }
 }

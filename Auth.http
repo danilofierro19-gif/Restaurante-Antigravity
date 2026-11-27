@@ -1,0 +1,48 @@
+﻿@host = http://localhost:5153
+
+### 1. Login del administrador
+# @name admin
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "danilo.fierro@itq.edu.ec", "password": "Admin2026*" }
+
+### 2. Login de la mesera
+# @name mesero
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "ana@itq.ec", "password": "Mesero2026*" }
+
+### 3. Contraseña incorrecta
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "ana@itq.ec", "password": "otra" }
+
+### 4. ¿Quién soy?
+GET {{host}}/auth/yo
+Authorization: Bearer {{mesero.response.body.$.token}}
+
+### 5. Registro SIN token
+POST {{host}}/auth/registro
+Content-Type: application/json
+
+{ "nombre": "Luis Cocina", "correo": "luis@itq.ec",
+  "password": "Cocina2026*", "rol": "Cocina" }
+
+### 6. Registro con token de MESERA
+POST {{host}}/auth/registro
+Content-Type: application/json
+Authorization: Bearer {{mesero.response.body.$.token}}
+
+{ "nombre": "Luis Cocina", "correo": "luis@itq.ec",
+  "password": "Cocina2026*", "rol": "Cocina" }
+
+### 7. Registro con token de ADMIN
+POST {{host}}/auth/registro
+Content-Type: application/json
+Authorization: Bearer {{admin.response.body.$.token}}
+
+{ "nombre": "Luis Cocina", "correo": "luis@itq.ec",
+  "password": "Cocina2026*", "rol": "Cocina" }

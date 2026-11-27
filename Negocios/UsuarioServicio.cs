@@ -7,10 +7,10 @@ namespace RestApi.Negocio;
 
 public class UsuarioServicio(IUsuarioRepositorio repo)
 {
-    public async Task<List<UsuarioDtos>> ListarAsync() =>
+    public async Task<List<UsuarioDto>> ListarAsync() =>
         (await repo.ListarAsync()).Select(ADto).ToList();
 
-    public async Task<UsuarioDtos> RegistrarAsync(RegistroUsuario r)
+    public async Task<UsuarioDto> RegistrarAsync(RegistroUsuario r)
     {
         // 1. Validar: cada regla rota es un 400
         if (string.IsNullOrWhiteSpace(r.Nombre))
@@ -42,7 +42,7 @@ public class UsuarioServicio(IUsuarioRepositorio repo)
     }   // fin de RegistrarAsync
 
     // Convierte la entidad en DTO: el hash se queda aquí
-    private static UsuarioDtos ADto(Usuario u) =>
+    private static UsuarioDto ADto(Usuario u) =>
         new(u.Id, u.Nombre, u.Correo, u.Rol);
     }   // fin de UsuarioServicio
 

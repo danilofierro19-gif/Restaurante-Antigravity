@@ -7,4 +7,4 @@ public record LoginRequest(string Correo, string Password);
 public record LoginRespuesta(
     string Token,
     DateTime Expira,
-    UsuarioDtos Usuario);
+    UsuarioDto Usuario);

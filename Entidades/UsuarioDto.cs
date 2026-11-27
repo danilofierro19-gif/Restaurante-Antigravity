@@ -6,5 +6,5 @@ public record RegistroUsuario(
     string Password, string Rol);
 
 // Lo que SALE de la API: sin PasswordHash
-public record UsuarioDtos(
+public record UsuarioDto(
     int Id, string Nombre, string Correo, string Rol);
