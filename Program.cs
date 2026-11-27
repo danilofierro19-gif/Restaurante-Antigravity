@@ -22,7 +22,6 @@ builder.Services.AddCors(o =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var cn = builder.Configuration
-
     .GetConnectionString("Restaurante");
 
 builder.Services.AddDbContext<RestauranteContext>(
@@ -41,6 +40,10 @@ builder.Services.AddScoped<PlatoServicio>();
 builder.Services.AddScoped<CategoriaRepositorio>();
 builder.Services.AddScoped<CategoriaServicio>();
 
+// NUEVO: repositorio y servicio de pedidos
+builder.Services.AddScoped<IPedidoRepositorio, PedidoRepositorio>();
+builder.Services.AddScoped<PedidoServicio>();
+
 // NUEVO: los servicios del login
 builder.Services.AddScoped<TokenServicio>();
 builder.Services.AddScoped<AuthServicio>();
@@ -52,7 +55,6 @@ builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(o =>
     {
-        // Deja "name" y "role" con el mismo nombre del token
         o.MapInboundClaims = false;
 
         o.TokenValidationParameters = new TokenValidationParameters
@@ -62,7 +64,7 @@ builder.Services
             ValidateAudience = true,
             ValidAudience = jwt["Audience"],
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.Zero,      // vence a la hora exacta
+            ClockSkew = TimeSpan.Zero,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(jwt["Key"]!)),
@@ -86,14 +88,13 @@ var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
-// NUEVO: CORS debe ir antes de la autenticación y los Map
+
 app.UseCors("Angular");
 
-// NUEVO: en este orden y antes de los Map
-app.UseAuthentication();   // ¿quién eres?   → 401
-app.UseAuthorization();    // ¿puedes pasar? → 403
+app.UseAuthentication();
+app.UseAuthorization();
 
-// 2. Productos (en memoria, clase 3)
+// 2. Productos
 app.MapGet("/productos", (ProductoServicio servicio) =>
     Results.Ok(servicio.ListarDisponibles()));
 
@@ -102,6 +103,7 @@ app.MapPlatoEndpoints();
 app.MapCategoriaEndpoints();
 app.MapMesaEndpoints();
 app.MapUsuarioEndpoints();
-app.MapAuthEndpoints();    // NUEVO: /auth/login, /registro, /yo
+app.MapAuthEndpoints();
+app.MapPedidoEndpoints();   // NUEVO: rutas de pedidos
 
 app.Run();

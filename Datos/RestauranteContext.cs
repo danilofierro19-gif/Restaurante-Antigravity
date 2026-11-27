@@ -11,10 +11,8 @@ public class RestauranteContext : DbContext
 
     public DbSet<Plato> Platos => Set<Plato>();
     public DbSet<Categoria> Categorias => Set<Categoria>();
-    public DbSet<Mesa> Mesas => Set<Mesa>();         // NUEVO
-    public DbSet<Usuario> Usuarios => Set<Usuario>(); // NUEVO
-
-    // Agrega estos dos DbSet aquí:
+    public DbSet<Mesa> Mesas => Set<Mesa>();
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Pedido> Pedidos => Set<Pedido>();
     public DbSet<DetallePedido> Detalles => Set<DetallePedido>();
 
@@ -28,16 +26,22 @@ public class RestauranteContext : DbContext
             e.HasQueryFilter(p => p.Disponible);
         });
 
-        // Agrega estas líneas al final dentro de OnModelCreating:
         mb.Entity<DetallePedido>(e =>
         {
             e.ToTable("DetallesPedido");
             e.Property(d => d.PrecioUnitario).HasPrecision(10, 2);
         });
 
+        // Relación corregida para evitar el error de 'PedidoId1'
         mb.Entity<Pedido>()
           .HasMany(p => p.Detalles)
-          .WithOne()
+          .WithOne(d => d.Pedido!)
           .HasForeignKey(d => d.PedidoId);
+
+        // Relación del mesero con el pedido
+        mb.Entity<Pedido>()
+          .HasOne<Usuario>()
+          .WithMany()
+          .HasForeignKey(p => p.UsuarioId);
     }
 }

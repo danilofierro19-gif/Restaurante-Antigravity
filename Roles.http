@@ -1,0 +1,27 @@
+﻿@host = http://localhost:5153
+
+### Login administrador
+# @name admin
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "danilo.fierro@itq.edu.ec", "password": "Admin2026*" }
+
+### Login mesero
+# @name mesero
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "ana@itq.ec", "password": "Mesero2026*" }
+
+### Mesero intenta ver mesas
+GET {{host}}/mesas
+Authorization: Bearer {{mesero.response.body.$.token}}
+
+### Administrador ve mesas
+GET {{host}}/mesas
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### ¿Quién soy?
+GET {{host}}/auth/yo
+Authorization: Bearer {{mesero.response.body.$.token}}
