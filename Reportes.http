@@ -1,0 +1,34 @@
+﻿@host = http://localhost:5153
+
+### Login administrador
+# @name admin
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "danilo.fierro@itq.edu.ec", "password": "Admin2026*" }
+
+### Login mesera
+# @name mesero
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "correo": "ana@itq.ec", "password": "Mesero2026*" }
+
+### 1. Administrador con token (200 con datos)
+GET {{host}}/reportes/dia?fecha=2026-11-27
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 2. Mesero (403)
+GET {{host}}/reportes/dia?fecha=2026-11-27
+Authorization: Bearer {{mesero.response.body.$.token}}
+
+### 3. Sin token (401)
+GET {{host}}/reportes/dia?fecha=2026-11-27
+
+### 4. Fecha sin pedidos (200 con ceros)
+GET {{host}}/reportes/dia?fecha=2020-01-01
+Authorization: Bearer {{admin.response.body.$.token}}
+
+### 5. Fecha incorrecta (400)
+GET {{host}}/reportes/dia?fecha=27-11-2026
+Authorization: Bearer {{admin.response.body.$.token}}

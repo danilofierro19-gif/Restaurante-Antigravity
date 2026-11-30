@@ -48,6 +48,9 @@ builder.Services.AddScoped<PedidoServicio>();
 builder.Services.AddScoped<TokenServicio>();
 builder.Services.AddScoped<AuthServicio>();
 
+//nuevo: repositorio y servicio de reportes 
+builder.Services.AddScoped<IReporteRepositorio, ReporteRepositorio>();
+builder.Services.AddScoped<ReporteServicio>();
 // NUEVO: autenticación JWT
 var jwt = builder.Configuration.GetSection("Jwt");
 
@@ -105,5 +108,6 @@ app.MapMesaEndpoints();
 app.MapUsuarioEndpoints();
 app.MapAuthEndpoints();
 app.MapPedidoEndpoints();   // NUEVO: rutas de pedidos
+app.MapReporteEndpoints();
 
 app.Run();

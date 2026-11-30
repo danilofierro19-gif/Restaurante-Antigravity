@@ -34,6 +34,7 @@ POST {{host}}/pedidos
 Content-Type: application/json
 
 { "mesaNumero": 99, "items": [ { "platoId": 1, "cantidad": 1 } ] }
+
 ### 4. Sin token
 PATCH {{host}}/pedidos/{{pedido.response.body.$.id}}/avanzar
 
@@ -56,3 +57,19 @@ Authorization: Bearer {{mesero.response.body.$.token}}
 ### 10. Pedidos activos
 GET {{host}}/pedidos/activos
 Authorization: Bearer {{cocina.response.body.$.token}}
+
+### 11. Pedido 3: la cocina lo pone Listo
+PATCH {{host}}/pedidos/3/avanzar
+Authorization: Bearer {{cocina.response.body.$.token}}
+
+### 12. Pedido 3: la mesera lo entrega
+PATCH {{host}}/pedidos/3/avanzar
+Authorization: Bearer {{mesero.response.body.$.token}}
+
+### 13. Pedido 4: la cocina lo pone Listo
+PATCH {{host}}/pedidos/4/avanzar
+Authorization: Bearer {{cocina.response.body.$.token}}
+
+### 14. Pedido 4: la mesera lo entrega
+PATCH {{host}}/pedidos/4/avanzar
+Authorization: Bearer {{mesero.response.body.$.token}}

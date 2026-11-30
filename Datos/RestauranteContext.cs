@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RestApi.Entidades;
 using Restaurante.Entidades;
-
+using Microsoft.Extensions.Logging;
 public class RestauranteContext : DbContext
 {
     public RestauranteContext(DbContextOptions<RestauranteContext> options)
@@ -15,7 +15,10 @@ public class RestauranteContext : DbContext
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Pedido> Pedidos => Set<Pedido>();
     public DbSet<DetallePedido> Detalles => Set<DetallePedido>();
-
+    protected override void OnConfiguring(DbContextOptionsBuilder o) =>
+    o.LogTo(Console.WriteLine,
+            new[] { DbLoggerCategory.Database.Command.Name },
+            LogLevel.Information);
     protected override void OnModelCreating(ModelBuilder mb)
     {
         mb.Entity<Plato>(e =>
