@@ -18,7 +18,7 @@ Content-Type: application/json
 GET {{host}}/reportes/dia?fecha=2026-11-27
 Authorization: Bearer {{admin.response.body.$.token}}
 
-### 2. Mesero (403)
+### 2. Mesero (403)¡
 GET {{host}}/reportes/dia?fecha=2026-11-27
 Authorization: Bearer {{mesero.response.body.$.token}}
 

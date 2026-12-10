@@ -8,6 +8,7 @@ using RestApi.Web;
 using Restaurante.Datos;
 using Restaurante.Entidades;
 using System.Text;
+using Microsoft.Extensions.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,8 +25,11 @@ builder.Services.AddSwaggerGen();
 var cn = builder.Configuration
     .GetConnectionString("Restaurante");
 
-builder.Services.AddDbContext<RestauranteContext>(
-    o => o.UseSqlServer(cn));
+builder.Services.AddDbContext<RestauranteContext>(o => o
+    .UseSqlServer(cn)
+    .LogTo(Console.WriteLine,
+       new[] { DbLoggerCategory.Database.Command.Name },
+       LogLevel.Information));
 
 // 1. Registrar las capas (una línea por clase)
 builder.Services.AddScoped<IMesaRepositorio, MesaRepositorio>();
