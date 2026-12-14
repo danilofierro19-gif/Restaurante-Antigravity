@@ -20,6 +20,10 @@ Content-Type: application/json
 
 { "correo": "ana@itq.ec", "password": "otra" }
 
+### 4b. ¿Quién soy? (admin)
+GET {{host}}/auth/yo
+Authorization: Bearer {{admin.response.body.$.token}}
+
 ### 4. ¿Quién soy?
 GET {{host}}/auth/yo
 Authorization: Bearer {{mesero.response.body.$.token}}

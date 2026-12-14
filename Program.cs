@@ -12,10 +12,14 @@ using Microsoft.Extensions.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuración de CORS para Angular
+// Configuración de CORS para Angular (local y Netlify)
 builder.Services.AddCors(o =>
     o.AddPolicy("Angular", p => p
-        .WithOrigins("http://localhost:4200")
+        .SetIsOriginAllowed(origin =>
+        {
+            var host = new Uri(origin).Host;
+            return host == "localhost" || host.EndsWith(".netlify.app");
+        })
         .AllowAnyHeader()
         .AllowAnyMethod()));
 
